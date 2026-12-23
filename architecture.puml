@@ -1,0 +1,13 @@
+@startuml
+actor User
+rectangle Browser { component Webcam; component React; component "MediaPipe Hand Landmarker" as MP }
+rectangle Server { component Nginx; component FastAPI; component "Baseline / ONNX" as R; database PostgreSQL }
+User --> Webcam
+Webcam --> React
+React --> MP : frames
+MP --> FastAPI : 21x3 landmarks / WebSocket
+FastAPI --> R
+R --> FastAPI : prediction
+FastAPI --> React : gesture/confidence/latency
+FastAPI --> PostgreSQL : sessions/events
+@enduml
